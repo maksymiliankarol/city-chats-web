@@ -3,10 +3,55 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Hello, World!</title>
+		<link rel="stylesheet" href="/style.css">
+		<title>City Chats</title>
 	</head>
 	<body>
-		<h1 id="heading">Hello, World!</h1>
-		<p>This page comes from a static asset stored at `public/index.html` as configured in `wrangler.jsonc`.</p>
+		<main id="app"></main>
+
+		<template id="cities-view">
+			<input type="search" placeholder="Search cities">
+			<ul></ul>
+		</template>
+
+		<template id="city-view">
+			<div class="city">
+  			<header>
+  				<a class="btn ghost" href="/">← Cities</a>
+  				<h1></h1>
+  				<button class="btn secondary" type="button"></button>
+  				<dialog>
+  					<form method="dialog">
+  						<label>Username
+  							<input name="username" required maxlength="20" pattern="[\p{L}\p{N} _.\-]+" title="Letters, digits, spaces and _ . - only">
+  						</label>
+  						<button class="btn primary">Save</button>
+  						<button class="btn secondary" type="button">Cancel</button>
+  					</form>
+  				</dialog>
+  			</header>
+				<nav>
+					<h3>Rooms</h3>
+					<ul></ul>
+				</nav>
+				<section><ul><li>Select a room</li></ul></section>
+				<form id="send">
+					<input name="text" maxlength="500" placeholder="Message" disabled>
+					<button class="btn primary" disabled>Send</button>
+				</form>
+				<aside>
+					<h3>People</h3>
+					<p>Online: <output>0</output></p>
+				</aside>
+			</div>
+		</template>
+
+		<template id="chat-view">
+			<h2></h2>
+			<p>Online: <output>0</output></p>
+			<ul></ul>
+		</template>
+
+		<script type="module" src="/main.js"></script>
 	</body>
 </html>
